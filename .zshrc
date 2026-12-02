@@ -90,6 +90,8 @@ alias vim="nvim"
 alias vi="nvim"
 alias k="kubectl"
 
+[[ -f "$HOME/bin/$(hostname)/functions.zsh" ]] && source "$HOME/bin/$(hostname)/functions.zsh"
+
 compdef k=kubectl
 
 # Cache generated completions so large scripts are not rebuilt on every shell startup.
