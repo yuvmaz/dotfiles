@@ -144,7 +144,9 @@ git_prompt_info() {
     echo "${color} ${branch}${extra}%f"
 }
 
-PROMPT='%F{cyan}${PWD}%f $(git_prompt_info) %F{magenta}%f '
+if [[ -z ${_host_starship_initialized-} ]]; then
+    PROMPT='%F{cyan}${PWD}%f $(git_prompt_info) %F{magenta}%f '
+fi
 
 # -------------------------------
 # vi mode & keybindings
