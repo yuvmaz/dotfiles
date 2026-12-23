@@ -145,7 +145,18 @@ git_prompt_info() {
 }
 
 if [[ -z ${_host_starship_initialized-} ]]; then
-    PROMPT='%F{cyan}${PWD}%f $(git_prompt_info) %F{magenta}%f '
+    # Let this prompt, rather than venv activation scripts, show the environment.
+    export VIRTUAL_ENV_DISABLE_PROMPT=1
+    venv_prompt_info() {
+        [[ -n ${VIRTUAL_ENV-} ]] || return
+        local name=${VIRTUAL_ENV_PROMPT:-${VIRTUAL_ENV:t}}
+        # Python 3.12 may already include the parentheses and trailing space.
+        [[ $name == \(*\)\  ]] && name=${name[2,-3]}
+        print -rn -- "(${name//\%/%%}) "
+    }
+    PROMPT='$(venv_prompt_info)%F{cyan}${PWD}%f $(git_prompt_info) %F{magenta}%f '
+    # Deactivation of an already-active venv should restore this prompt.
+    [[ -n ${VIRTUAL_ENV-} && -n ${_OLD_VIRTUAL_PS1+x} ]] && _OLD_VIRTUAL_PS1=$PROMPT
 fi
 
 # -------------------------------
