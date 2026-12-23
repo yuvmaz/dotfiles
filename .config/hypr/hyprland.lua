@@ -53,8 +53,8 @@ hl.on("hyprland.start", function()
 end)
 
 -- ---------------------------------------------------------------------------
--- Monitor layout: PHILIPS ON TOP, LG ON THE BOTTOM, both at native resolution.
--- Moving the pointer UP from the LG reaches the Philips. See MONITORS.md.
+-- Monitor layout: LG ON TOP, DELL ON THE BOTTOM, both at native resolution.
+-- Moving the pointer UP from the Dell reaches the LG. See MONITORS.md.
 --
 -- Monitors are identified by the EDID the kernel reads from each panel
 -- (/sys/class/drm/*/edid): manufacturer, product code and serial number. These
@@ -64,8 +64,8 @@ end)
 -- connector, which swapped every label and the modes it drove.
 -- ---------------------------------------------------------------------------
 local MONITORS = {
-    top    = { edid = "PHL-49361-19827",  scale = 1 },  -- Philips PHL 243V5, 1920x1080
-    bottom = { edid = "GSM-23456-348447", scale = 1 },  -- LG HDR WFHD, 2560x1080
+    top    = { edid = "GSM-23455-348447", scale = 1 },  -- LG HDR WFHD, 2560x1080
+    bottom = { edid = "DEL-17250-943009868", scale = 1.5 }, -- Dell U2725QE, 3840x2160
 }
 local TOP_MONITOR_WORKSPACES = { "4", "9" }  -- YouTube/Spotify and EasyEffects
 
@@ -339,6 +339,29 @@ end
 
 bind("R", hl.dsp.submap("resize"))
 
+hl.define_submap("resize", function()
+    local resizeKeys = {
+        { keys = { "H", "left" },  x = -10, y = 0 },
+        { keys = { "J", "down" },  x = 0,   y = -10 },
+        { keys = { "K", "up" },    x = 0,   y = 10 },
+        { keys = { "L", "right" }, x = 10,  y = 0 },
+    }
+
+    for _, direction in ipairs(resizeKeys) do
+        for _, key in ipairs(direction.keys) do
+            hl.bind(key, hl.dsp.window.resize({
+                x = direction.x,
+                y = direction.y,
+                relative = true,
+            }), { repeating = true })
+        end
+    end
+
+    hl.bind("Escape", hl.dsp.submap("reset"))
+    hl.bind("R", hl.dsp.submap("reset"))
+    hl.bind("catchall", hl.dsp.submap("reset"))
+end)
+
 local numberKeys = { "1", "2", "3", "4", "5", "6", "7", "8", "9", "0" }
 local keypadKeys = { "KP_End", "KP_Down", "KP_Next", "KP_Left", "KP_Begin", "KP_Right", "KP_Home", "KP_Up", "KP_Prior", "KP_Insert" }
 for i = 1, 10 do
@@ -413,7 +436,7 @@ local startupWindowWorkspaces = {
     ["com.github.wwmm.easyeffects"] = 9,
 }
 
--- Workspaces 4 and 9 are pinned to the top monitor (the Philips) by
+-- Workspaces 4 and 9 are pinned to the top monitor (the LG) by
 -- apply_monitor_layout(), which finds it by EDID.
 
 hl.on("window.open_early", function(win)

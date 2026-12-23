@@ -4,7 +4,7 @@
   "layer": "top",
   "position": "bottom",
   "modules-left": ["hyprland/workspaces"],
-  "modules-center": [],
+  "modules-center": ["hyprland/window"],
   "modules-right": ["clock#date", "clock#tlv", "clock#seattle", "clock#london"],
 
   "hyprland/workspaces": {
@@ -24,6 +24,11 @@
       "active": "●",
       "default": "○"
     }
+  },
+
+  "hyprland/window": {
+    "format": "{}",
+    "max-length": 100
   },
 
   "clock#date": {

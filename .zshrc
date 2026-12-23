@@ -193,3 +193,11 @@ export BUN_INSTALL="$HOME/.bun"
 path=("${(@)path:#$BUN_INSTALL/bin}")
 [[ -d "$BUN_INSTALL/bin" ]] && path=("$BUN_INSTALL/bin" $path)
 [[ -s "$BUN_INSTALL/_bun" ]] && source "$BUN_INSTALL/_bun"
+
+# -------------------------------
+# SSH MCP secrets (SSH_PASS / SSH_SUDO_PASS)
+# Used by the opencode MCP servers via {env:SSH_PASS} substitution.
+# The ssh-pass MCP server loads this file itself through
+# ~/.opencode/mcp/ssh-mcp.sh, so it works even without this line.
+# -------------------------------
+[[ -r "$HOME/.config/opencode/ssh-mcp.env" ]] && source "$HOME/.config/opencode/ssh-mcp.env"

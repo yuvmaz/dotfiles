@@ -1,14 +1,14 @@
 # Monitor layout
 
-**Philips on top; LG on the bottom.** Move the pointer **up** from the LG to
-reach the Philips.
+**LG on top; Dell on the bottom.** Move the pointer **up** from the Dell to
+reach the LG.
 
 | Position | Monitor | Native mode | Scale | Kernel EDID ID |
 | --- | --- | --- | --- | --- |
-| Top | Philips PHL 243V5 | 1920×1080 @ 60 Hz | 1× | `PHL-49361-19827` |
-| Bottom | LG HDR WFHD | 2560×1080 @ 59.978 Hz | 1× | `GSM-23456-348447` |
+| Top | LG HDR WFHD | 2560×1080 @ 59.978 Hz | 1× | `GSM-23455-348447` |
+| Bottom | Dell U2725QE | 3840×2160 @ 59.997 Hz | 1× | `DEL-17250-943009868` |
 
-The Philips is centred over the LG. Both screens use their native resolution.
+The LG is centred over the Dell. Both screens use their native resolution.
 
 ## How the layout is applied
 
@@ -35,7 +35,7 @@ The function runs:
 
 If a connected monitor's EDID is temporarily unavailable during wake, the
 function retries once per second for up to 10 attempts, even when a cached
-identity is available. Workspaces 4 and 9 have rules targeting the Philips;
+identity is available. Workspaces 4 and 9 have rules targeting the LG;
 existing instances are moved there when the layout is restored.
 Waybar and hyprpaper are not pinned to connector names.
 
